@@ -25,7 +25,9 @@ jobs:
 
       - name: Build Debug APK
         working-directory: tavern-app
-        run: ./gradlew --no-daemon --console=plain :app:assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --console=plain :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
