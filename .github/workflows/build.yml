@@ -23,6 +23,16 @@ jobs:
       - name: Setup Gradle 缓存
         uses: gradle/actions/setup-gradle@v3
 
+      - name: 生成 gradle.properties（仓库刻意忽略，CI 内生成）
+        working-directory: tavern-app
+        run: |
+          cat > gradle.properties <<'PROPS'
+          org.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          kotlin.code.style=official
+          PROPS
+
       - name: Build Debug APK
         working-directory: tavern-app
         run: |
